@@ -1,57 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Farida & Mohamed ❤️</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#26000d">
+<title>Farida &amp; Mohamed — 2027</title>
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;min-height:100vh;background:#080808;color:white;
-font-family:Georgia,serif;text-align:center;
-display:flex;align-items:center;justify-content:center;
-padding:25px;
-}
-main{max-width:500px;width:100%}
-.small{letter-spacing:4px;font-size:12px;color:#d7b7b7}
-h1{font-size:48px;color:#e8c4c4;margin:15px 0}
-.year{font-size:85px;margin:10px;color:#fff}
-h2{font-weight:normal;letter-spacing:5px}
-.timer{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:25px 0}
-.unit{background:#171313;padding:20px;border:1px solid #493333}
-.number{font-size:38px;display:block}
-.caption{font-size:11px;letter-spacing:3px;color:#d9baba}
-button{background:#d9baba;border:0;padding:14px 25px;border-radius:30px;font-size:15px}
-</style>
-</head>
-<body>
-<main>
-<p class="small">A LITTLE SURPRISE FOR YOU</p>
-<h1>Farida & Mohamed ❤️</h1>
-<div class="year">2027</div>
-<h2>Countdown</h2>
-<div class="timer">
-<div class="unit"><span class="number" id="days">00</span><span class="caption">DAYS</span></div>
-<div class="unit"><span class="number" id="hours">00</span><span class="caption">HOURS</span></div>
-<div class="unit"><span class="number" id="minutes">00</span><span class="caption">MINUTES</span></div>
-<div class="unit"><span class="number" id="seconds">00</span><span class="caption">SECONDS</span></div>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 40%,#5b1027 0,#350817 46%,#180009 100%);color:#f8e8d7;font-family:'Cormorant Garamond',serif;min-height:100vh;overflow-x:hidden}.stars,.stars:before,.stars:after{position:fixed;inset:0;pointer-events:none;content:"";background-image:radial-gradient(2px 2px at 20px 30px,#f8dca8 99%,transparent),radial-gradient(1px 1px at 80px 120px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 160px 70px,#e8b66c 99%,transparent),radial-gradient(1px 1px at 220px 190px,#fff 99%,transparent);background-size:260px 240px;opacity:.38;animation:drift 22s linear infinite}.stars:before{transform:translateY(-100%);opacity:.5;animation:fall 26s linear infinite}.stars:after{transform:translateY(-100%);opacity:.25;animation:fall 38s linear infinite}@keyframes drift{to{background-position:260px 240px}}@keyframes fall{to{transform:translateY(100%)}}main{position:relative;z-index:1;max-width:540px;margin:auto;padding:28px 22px 70px;text-align:center}.script{font-family:'Great Vibes',cursive;color:#f5d9b4;font-weight:400}.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:11px;color:#d9b58d}.countdown-screen{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center}.year{font-size:clamp(70px,20vw,112px);line-height:.9;letter-spacing:.08em;color:#f2dfc5;text-shadow:0 0 24px #d39a63}.countdown-label{font-size:34px;margin:14px 0 30px}.timer{display:flex;gap:13px;justify-content:center}.unit{min-width:62px;border-top:1px solid #b98a62;border-bottom:1px solid #b98a62;padding:10px 4px}.unit b{display:block;font-size:29px;font-weight:400}.unit span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d6b99b}.hint{font-size:13px;letter-spacing:.08em;color:#d8bca4;margin-top:24px}.hidden{display:none!important}.reveal{animation:appear 1.6s ease both}@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.hero{padding:48px 0 30px}.hero h1{font-size:clamp(58px,15vw,88px);line-height:.9;margin:15px 0}.hero .year-small{letter-spacing:.25em;font-size:17px;color:#d8b58f}.rule{width:70px;height:1px;background:#c99c70;margin:28px auto}.couple{font-size:36px;margin:10px 0 0}.section-title{font-size:34px;margin:36px 0 20px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:15px}.polaroid{background:#f4e9da;padding:9px 9px 28px;box-shadow:0 8px 25px #10000688;transform:rotate(var(--r));color:#5b2632}.polaroid:nth-child(3n){--r:1.8deg}.polaroid:nth-child(3n+1){--r:-1.5deg}.polaroid:nth-child(3n+2){--r:.7deg}.polaroid img{width:100%;height:210px;object-fit:cover;display:block}.polaroid p{font-family:'Great Vibes',cursive;font-size:23px;margin:8px 0 0}.music{margin:32px auto 12px;border:1px solid #b78c69;padding:20px 16px;max-width:360px;background:#24000d99}.music .script{font-size:30px}.play{margin-top:14px;background:transparent;color:#f6e5d2;border:1px solid #c69b72;padding:11px 22px;border-radius:2px;font:inherit;letter-spacing:.1em;font-size:13px}.player{width:100%;height:80px;border:0;margin-top:12px}.closing{padding:65px 0 20px}.closing .script{font-size:55px}.closing p{letter-spacing:.2em;font-size:12px;color:#d7b89a}.footer{font-size:12px;letter-spacing:.2em;color:#c9a88b;margin-top:38px}
+</style></head>
+<body><div class="stars"></div><main>
+<section id="countdown" class="countdown-screen"><div class="eyebrow">A little surprise for you</div><div class="year script">2027</div><div class="countdown-label script">Countdown</div><div class="timer"><div class="unit"><b id="days">00</b><span>Days</span></div><div class="unit"><b id="hours">00</b><span>Hours</span></div><div class="unit"><b id="minutes">00</b><span>Minutes</span></div><div class="unit"><b id="seconds">00</b><span>Seconds</span></div></div><div class="hint">UNTIL THE NEW YEAR</div></section>
+<section id="surprise" class="hidden reveal"><header class="hero"><div class="eyebrow">A new chapter begins</div><h1 class="script">Happy<br>New Year</h1><div class="year-small">2027</div><div class="rule"></div><div class="couple script">Farida &amp; Mohamed</div></header>
+<div class="eyebrow">Our little memories</div><h2 class="section-title script">Memories of Us</h2>
+<div class="gallery">
+<div class="polaroid"><img src="assets/photo-01.jpg" alt="Memory 1"><p>Us</p></div>
+<div class="polaroid"><img src="assets/photo-02.jpg" alt="Memory 2"><p>Together</p></div>
+<div class="polaroid"><img src="assets/photo-03.jpg" alt="Memory 3"><p>My favorite</p></div>
+<div class="polaroid"><img src="assets/photo-04.jpg" alt="Memory 4"><p>Little moments</p></div>
+<div class="polaroid"><img src="assets/photo-05.jpg" alt="Memory 5"><p>Always</p></div>
+<div class="polaroid"><img src="assets/photo-06.webp" alt="Memory 6"><p>My person</p></div>
+<div class="polaroid"><img src="assets/photo-07.webp" alt="Memory 7"><p>Sweet memories</p></div>
+<div class="polaroid"><img src="assets/photo-08.webp" alt="Memory 8"><p>Us, always</p></div>
+<div class="polaroid"><img src="assets/photo-09.webp" alt="Memory 9"><p>Forever</p></div>
 </div>
-<p class="small">UNTIL THE NEW YEAR</p>
-<button onclick="document.getElementById('song').play()">Play our song ❤️</button>
-<audio id="song" controls style="display:block;margin:20px auto">
-<source src="https://www.youtube.com/watch?v=suoo4csd_WE" type="audio/mpeg">
-</audio>
-</main>
-<script>
-const target=new Date("2027-01-01T00:00:00+02:00").getTime();
-function update(){
-let diff=Math.max(0,target-Date.now());
-document.getElementById("days").textContent=String(Math.floor(diff/86400000)).padStart(2,"0");
-document.getElementById("hours").textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,"0");
-document.getElementById("minutes").textContent=String(Math.floor(diff%3600000/60000)).padStart(2,"0");
-document.getElementById("seconds").textContent=String(Math.floor(diff%60000/1000)).padStart(2,"0");
-}
-update();setInterval(update,1000);
-</script>
-</body>
-</html>
+<div class="music"><div class="eyebrow">A song for us</div><div class="script">Our song</div><button class="play" id="play">▶ PLAY OUR SONG</button><div id="yt"></div></div>
+<div class="closing"><div class="script">Welcome 2027</div><p>FARIDA &amp; MOHAMED</p></div><div class="footer">MADE WITH LOVE</div></section>
+</main><script>
+const target=new Date('2027-01-01T00:00:00+02:00').getTime();const pad=n=>String(n).padStart(2,'0');function tick(){let d=Math.max(0,target-Date.now());let s=Math.floor(d/1000);document.getElementById('days').textContent=pad(Math.floor(s/86400));document.getElementById('hours').textContent=pad(Math.floor(s%86400/3600));document.getElementById('minutes').textContent=pad(Math.floor(s%3600/60));document.getElementById('seconds').textContent=pad(s%60);if(d<=0){document.getElementById('countdown').classList.add('hidden');document.getElementById('surprise').classList.remove('hidden')}}tick();setInterval(tick,1000);
+document.getElementById('play').addEventListener('click',()=>{document.getElementById('yt').innerHTML='<iframe class="player" src="https://www.youtube-nocookie.com/embed/suoo4csd_WE?autoplay=1&rel=0" title="Our song" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';document.getElementById('play').textContent='♪ OUR SONG IS PLAYING'});
+</script></body></html>
