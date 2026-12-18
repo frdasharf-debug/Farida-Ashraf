@@ -15,17 +15,12 @@ padding:30px 15px;
 main{max-width:650px;margin:auto}
 h1{color:#e8c4c4}
 .small{letter-spacing:3px;color:#d7b7b7;font-size:12px}
-button{
-background:#d9baba;color:#211515;border:0;
-padding:14px 25px;border-radius:30px;
-margin:20px;cursor:pointer;font-size:15px;
-}
-#content{display:none}
 .year{font-size:70px;margin:15px}
 .timer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:25px 0}
 .unit{background:#171313;padding:18px;border:1px solid #493333}
 .number{display:block;font-size:35px}
 .caption{font-size:11px;letter-spacing:3px;color:#d9baba}
+#surprise{display:none}
 .gallery{
 display:flex;overflow-x:auto;gap:14px;
 scroll-snap-type:x mandatory;padding:15px 5px;
@@ -40,6 +35,11 @@ margin:35px 5px;padding:25px;
 border:1px solid #493333;
 background:#171313;line-height:1.8;
 }
+button{
+background:#d9baba;color:#211515;border:0;
+padding:14px 25px;border-radius:30px;
+margin:20px;font-size:15px;
+}
 </style>
 </head>
 <body>
@@ -50,12 +50,9 @@ background:#171313;line-height:1.8;
 <h1>Farida & Mohamed ❤️</h1>
 <p>A little surprise for someone very special…</p>
 <p>Are you ready?</p>
-<button onclick="openSurprise()">Open My Surprise ❤️</button>
 </section>
 
-<section id="content">
-<p class="small">HAPPY NEW YEAR</p>
-<h1>Farida & Mohamed ❤️</h1>
+<section id="countdown">
 <div class="year">2027</div>
 <h2>Countdown</h2>
 <div class="timer">
@@ -65,7 +62,11 @@ background:#171313;line-height:1.8;
 <div class="unit"><span class="number" id="seconds">00</span><span class="caption">SECONDS</span></div>
 </div>
 <p class="small">UNTIL THE NEW YEAR</p>
+</section>
 
+<section id="surprise">
+<p class="small">HAPPY NEW YEAR 2027</p>
+<h1>Farida & Mohamed ❤️</h1>
 <h2>Our Memories ❤️</h2>
 <p class="small">SWIPE TO SEE OUR PHOTOS</p>
 <div class="gallery" id="gallery"></div>
@@ -83,19 +84,16 @@ Happy New Year, Mohamed! ❤️
 <button onclick="playSong()">Play Our Song ❤️</button>
 <div id="player"></div>
 </section>
-
 </main>
+
 <script>
+const target=new Date("2027-01-01T00:00:00+02:00").getTime();
+
 const photos=[
 "photo-01.jpg","photo-02.jpg","photo-03.jpg",
 "photo-04.jpg","photo-05.jpg","photo-06.webp",
 "photo-07.webp","photo-08.webp","photo-09.webp"
 ];
-
-function openSurprise(){
-document.getElementById("intro").style.display="none";
-document.getElementById("content").style.display="block";
-}
 
 photos.forEach(file=>{
 const img=document.createElement("img");
@@ -104,18 +102,29 @@ img.alt="Our memory";
 document.getElementById("gallery").appendChild(img);
 });
 
+let opened=false;
+
 function update(){
-let diff=new Date("2027-01-01T00:00:00+02:00")-Date.now();
-if(diff<=0)diff=0;
+let diff=target-Date.now();
+
+if(diff<=0){
+document.getElementById("countdown").style.display="none";
+document.getElementById("intro").style.display="none";
+document.getElementById("surprise").style.display="block";
+return;
+}
+
 document.getElementById("days").textContent=Math.floor(diff/86400000);
 document.getElementById("hours").textContent=Math.floor(diff%86400000/3600000);
 document.getElementById("minutes").textContent=Math.floor(diff%3600000/60000);
 document.getElementById("seconds").textContent=Math.floor(diff%60000/1000);
 }
+
 function playSong(){
 document.getElementById("player").innerHTML=
 '<iframe width="100%" height="200" src="https://www.youtube.com/embed/suoo4csd_WE?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
 }
+
 update();
 setInterval(update,1000);
 </script>
