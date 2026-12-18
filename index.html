@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,29 +8,53 @@
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;background:#080808;color:white;
+margin:0;background:#090707;color:white;
 font-family:Georgia,serif;text-align:center;
-padding:35px 15px;min-height:100vh;
+padding:30px 15px;
 }
 main{max-width:650px;margin:auto}
-h1{color:#e8c4c4;font-size:36px}
-.year{font-size:75px;margin:15px}
-.small{letter-spacing:4px;color:#d7b7b7;font-size:12px}
-.timer{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}
-.unit{background:#171313;padding:20px;border:1px solid #493333}
-.number{display:block;font-size:38px}
+h1{color:#e8c4c4}
+.small{letter-spacing:3px;color:#d7b7b7;font-size:12px}
+button{
+background:#d9baba;color:#211515;border:0;
+padding:14px 25px;border-radius:30px;
+margin:20px;cursor:pointer;font-size:15px;
+}
+#content{display:none}
+.year{font-size:70px;margin:15px}
+.timer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:25px 0}
+.unit{background:#171313;padding:18px;border:1px solid #493333}
+.number{display:block;font-size:35px}
 .caption{font-size:11px;letter-spacing:3px;color:#d9baba}
-button{background:#d9baba;border:0;padding:14px 25px;border-radius:30px;margin:20px}
-#surprise{display:none}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
-.gallery img{width:100%;height:220px;object-fit:cover;border-radius:10px}
-.gallery img:first-child{grid-column:span 2}
+.gallery{
+display:flex;overflow-x:auto;gap:14px;
+scroll-snap-type:x mandatory;padding:15px 5px;
+}
+.gallery img{
+flex:0 0 80%;width:80%;height:330px;
+object-fit:cover;border-radius:12px;
+scroll-snap-align:center;
+}
+.message{
+margin:35px 5px;padding:25px;
+border:1px solid #493333;
+background:#171313;line-height:1.8;
+}
 </style>
 </head>
 <body>
 <main>
-<section id="countdown">
+
+<section id="intro">
 <p class="small">A LITTLE SURPRISE FOR YOU</p>
+<h1>Farida & Mohamed ❤️</h1>
+<p>A little surprise for someone very special…</p>
+<p>Are you ready?</p>
+<button onclick="openSurprise()">Open My Surprise ❤️</button>
+</section>
+
+<section id="content">
+<p class="small">HAPPY NEW YEAR</p>
 <h1>Farida & Mohamed ❤️</h1>
 <div class="year">2027</div>
 <h2>Countdown</h2>
@@ -40,48 +65,48 @@ button{background:#d9baba;border:0;padding:14px 25px;border-radius:30px;margin:2
 <div class="unit"><span class="number" id="seconds">00</span><span class="caption">SECONDS</span></div>
 </div>
 <p class="small">UNTIL THE NEW YEAR</p>
-</section>
 
-<section id="surprise">
-<p class="small">HAPPY NEW YEAR 2027</p>
-<h1>Farida & Mohamed ❤️</h1>
-<p>Every moment is special with you.</p>
-<button onclick="playSong()">Play our song ❤️</button>
-<div id="player"></div>
+<h2>Our Memories ❤️</h2>
+<p class="small">SWIPE TO SEE OUR PHOTOS</p>
 <div class="gallery" id="gallery"></div>
+
+<div class="message">
+<h2>To My Favorite Person ❤️</h2>
+<p>
+Every moment with you is a memory I want to keep forever.
+Thank you for being part of my life.
+Here's to more beautiful moments together.
+Happy New Year, Mohamed! ❤️
+</p>
+</div>
+
+<button onclick="playSong()">Play Our Song ❤️</button>
+<div id="player"></div>
 </section>
+
 </main>
-
 <script>
-const target = new Date("2027-01-01T00:00:00+02:00").getTime();
-
-const photos = [
-"photo-01.jpg",
-"photo-02.jpg",
-"photo-03.jpg",
-"photo-04.jpg",
-"photo-05.jpg",
-"photo-06.webp",
-"photo-07.webp",
-"photo-08.webp",
-"photo-09.webp"
+const photos=[
+"photo-01.jpg","photo-02.jpg","photo-03.jpg",
+"photo-04.jpg","photo-05.jpg","photo-06.webp",
+"photo-07.webp","photo-08.webp","photo-09.webp"
 ];
 
-function showSurprise(){
-document.getElementById("countdown").style.display="none";
-document.getElementById("surprise").style.display="block";
-const gallery=document.getElementById("gallery");
+function openSurprise(){
+document.getElementById("intro").style.display="none";
+document.getElementById("content").style.display="block";
+}
+
 photos.forEach(file=>{
 const img=document.createElement("img");
 img.src=file;
 img.alt="Our memory";
-gallery.appendChild(img);
+document.getElementById("gallery").appendChild(img);
 });
-}
 
 function update(){
-let diff=target-Date.now();
-if(diff<=0){showSurprise();return;}
+let diff=new Date("2027-01-01T00:00:00+02:00")-Date.now();
+if(diff<=0)diff=0;
 document.getElementById("days").textContent=Math.floor(diff/86400000);
 document.getElementById("hours").textContent=Math.floor(diff%86400000/3600000);
 document.getElementById("minutes").textContent=Math.floor(diff%3600000/60000);
