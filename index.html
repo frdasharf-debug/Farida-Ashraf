@@ -68,7 +68,7 @@ const photos = [
 ];
 
 function showSurprise(){
-document.getElementById("countdown").style.display="block";
+document.getElementById("countdown").style.display="none";
 document.getElementById("surprise").style.display="block";
 const gallery=document.getElementById("gallery");
 photos.forEach(file=>{
@@ -91,7 +91,6 @@ function playSong(){
 document.getElementById("player").innerHTML=
 '<iframe width="100%" height="200" src="https://www.youtube.com/embed/suoo4csd_WE?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
 }
-showSurprise();
 update();
 setInterval(update,1000);
 </script>
