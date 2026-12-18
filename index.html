@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farida & Mohamed ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;background:#080808;color:white;
+font-family:Georgia,serif;text-align:center;
+display:flex;align-items:center;justify-content:center;
+padding:25px;
+}
+main{max-width:500px;width:100%}
+.small{letter-spacing:4px;font-size:12px;color:#d7b7b7}
+h1{font-size:48px;color:#e8c4c4;margin:15px 0}
+.year{font-size:85px;margin:10px;color:#fff}
+h2{font-weight:normal;letter-spacing:5px}
+.timer{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:25px 0}
+.unit{background:#171313;padding:20px;border:1px solid #493333}
+.number{font-size:38px;display:block}
+.caption{font-size:11px;letter-spacing:3px;color:#d9baba}
+button{background:#d9baba;border:0;padding:14px 25px;border-radius:30px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<p class="small">A LITTLE SURPRISE FOR YOU</p>
+<h1>Farida & Mohamed ❤️</h1>
+<div class="year">2027</div>
+<h2>Countdown</h2>
+<div class="timer">
+<div class="unit"><span class="number" id="days">00</span><span class="caption">DAYS</span></div>
+<div class="unit"><span class="number" id="hours">00</span><span class="caption">HOURS</span></div>
+<div class="unit"><span class="number" id="minutes">00</span><span class="caption">MINUTES</span></div>
+<div class="unit"><span class="number" id="seconds">00</span><span class="caption">SECONDS</span></div>
+</div>
+<p class="small">UNTIL THE NEW YEAR</p>
+<button onclick="document.getElementById('song').play()">Play our song ❤️</button>
+<audio id="song" controls style="display:block;margin:20px auto">
+<source src="https://www.youtube.com/watch?v=suoo4csd_WE" type="audio/mpeg">
+</audio>
+</main>
+<script>
+const target=new Date("2027-01-01T00:00:00+02:00").getTime();
+function update(){
+let diff=Math.max(0,target-Date.now());
+document.getElementById("days").textContent=String(Math.floor(diff/86400000)).padStart(2,"0");
+document.getElementById("hours").textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,"0");
+document.getElementById("minutes").textContent=String(Math.floor(diff%3600000/60000)).padStart(2,"0");
+document.getElementById("seconds").textContent=String(Math.floor(diff%60000/1000)).padStart(2,"0");
+}
+update();setInterval(update,1000);
+</script>
+</body>
+</html>
